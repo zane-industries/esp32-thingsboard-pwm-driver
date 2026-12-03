@@ -1,4 +1,4 @@
-# Dual-Mode PWM Load Controller (NE555 + ESP32 + ThingsBoard)
+# Dual-Mode PWM Load Controller with Worldwide Access (NE555 + ESP32 + ThingsBoard)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: ESP32](https://img.shields.io/badge/MCU-ESP32-green.svg)](firmware/esp32_pwm_controller/esp32_pwm_controller.ino)
