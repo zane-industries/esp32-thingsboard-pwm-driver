@@ -9,14 +9,6 @@ A custom-designed **dual-mode PWM power controller** capable of driving DC loads
 
 ---
 
-## Assembled PCB Result
-
-![Assembled PCB Result](docs/pcb_result.jpg)
-
-*Final assembled custom PCB with the ESP32 and connected hardware.*
-
----
-
 ## System Architecture
 
 ```mermaid
@@ -49,9 +41,11 @@ flowchart LR
 
 ## Hardware & Prototype Gallery
 
-| Proteus Schematic (ISIS) | Custom PCB Layout (ARES) | Assembled Hardware & ESP32 |
+| Proteus Schematic (ISIS) | Custom PCB Layout (ARES) | Assembled PCB Result |
 | :---: | :---: | :---: |
-| ![Proteus Schematic](docs/images/proteus_schematic.png) | ![PCB Layout](docs/images/pcb_layout.png) | ![Hardware Prototype](docs/images/hardware_prototype.png) |
+| <img src="docs/images/proteus_schematic.png" width="300" alt="Proteus Schematic"> | <img src="docs/images/pcb_layout.png" width="300" alt="PCB Layout"> | <img src="docs/pcb_result.jpg" width="300" alt="Assembled PCB Result"> |
+
+*The final assembled custom PCB with the ESP32 and connected hardware.*
 
 ---
 
