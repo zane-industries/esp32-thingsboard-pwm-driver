@@ -47,6 +47,12 @@ flowchart LR
 
 *The final assembled custom PCB with the ESP32 and connected hardware.*
 
+### Earlier Hardware Prototype
+
+<img src="docs/images/hardware_prototype.png" width="400" alt="Earlier Hardware Prototype">
+
+*Earlier hardware prototype, shown separately from the final assembled PCB.*
+
 ---
 
 ## Repository Structure
