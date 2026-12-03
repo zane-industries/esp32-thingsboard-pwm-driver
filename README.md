@@ -5,7 +5,15 @@
 [![Cloud: ThingsBoard](https://img.shields.io/badge/IoT-ThingsBoard%20Cloud-teal.svg)](docs/THINGSBOARD_SETUP.md)
 [![CAD: Proteus](https://img.shields.io/badge/EDA-Proteus%20ISIS%20%26%20ARES-orange.svg)](hardware/proteus/NE555_PCB_Final2.pdsprj)
 
-A custom-designed **dual-mode PWM power controller** capable of driving DC loads (motors, lamps, resistive loads) either **locally** via an analog **NE555 + potentiometer** circuit or **remotely** over Wi-Fi from anywhere via **ESP32** and **ThingsBoard Cloud** (MQTT over TLS).
+A custom-designed **dual-mode PWM power controller** capable of driving DC loads (motors, lamps, resistive loads) either **locally** via an analog **NE555 + potentiometer** circuit or **remotely** via an **ESP32** connected to **ThingsBoard Cloud** over MQTT/TLS. The hardware combines a NE555 oscillator, a mode-selection header, a BJT gate driver, and a power MOSFET stage to deliver a complete, low-cost PWM control platform.
+
+---
+
+## Assembled PCB Result
+
+![Assembled PCB Result](docs/pcb_result.jpg)
+
+*Final assembled custom PCB with the ESP32 and connected hardware.*
 
 ---
 
@@ -53,6 +61,7 @@ flowchart LR
 .
 ├── docs/
 │   ├── images/                  # Schematic, PCB, hardware, and dashboard screenshots
+│   ├── pcb_result.jpg           # Final assembled PCB photo
 │   ├── HARDWARE.md              # Circuit breakdown, BOM, wiring, and safety notes
 │   └── THINGSBOARD_SETUP.md     # Firmware setup, MQTT/RPC API, and dashboard guide
 ├── firmware/
@@ -76,14 +85,15 @@ flowchart LR
 2. **Connect the DC load:** Wire your DC motor, lamp, or resistive load (up to ~`1 A` continuous) to the output terminal block.
 3. **Choose the control mode via jumper `JP1`:**
    - **Manual Mode (Local):** Place jumper `JP1` on the **Manual** pins so the `NE555` drives the MOSFET stage directly.
-   - **Remote Mode (ESP32):** Move `JP1` to the **ESP32** pins, connect common **`GND`** between the ESP32 and the power board, and connect **`GPIO 4`** (or **`GPIO 18`**) to the `ESP32` signal pin on `JP1`.
+   - **Remote Mode (ESP32):** Move `JP1` to the **ESP32** pins, connect common **`GND`** between the ESP32 and the power board, and connect **`GPIO 4`** (or **`GPIO 18`**) to the `ESP32` signal pin of `JP1`.
 
 > For the full schematic breakdown, Bill of Materials (BOM), and safety checklist, see [Hardware Design & Wiring Guide](docs/HARDWARE.md).
 
 ### Step 2 — Configure & Flash the ESP32 Firmware
 1. **Install Arduino IDE & ESP32 board package:** In Arduino IDE Boards Manager, install **`esp32`** (**Core 3.x** required for `ledcAttachChannel`).
 2. **Install required libraries:** From Library Manager, install **`PubSubClient`** and **`ArduinoJson`**.
-3. **Create your local config file:** Copy [`firmware/esp32_pwm_controller/config.example.h`](firmware/esp32_pwm_controller/config.example.h) to `config.h` in the same folder and enter your 2.4 GHz Wi-Fi credentials and ThingsBoard device token:
+3. **Create your local config file:** Copy [`firmware/esp32_pwm_controller/config.example.h`](firmware/esp32_pwm_controller/config.example.h) to `config.h` in the same folder and enter your 2.4 GHz Wi-Fi credentials and ThingsBoard token:
+
    ```cpp
    constexpr char WIFI_SSID[]     = "YOUR_WIFI_SSID";
    constexpr char WIFI_PASSWORD[] = "YOUR_WIFI_PASSWORD";
@@ -92,12 +102,13 @@ flowchart LR
    constexpr int  TB_PORT     = 8883;
    constexpr char TB_TOKEN[]  = "YOUR_THINGSBOARD_DEVICE_TOKEN";
    ```
+
    *(Note: `config.h` is ignored by `.gitignore` so your secrets stay local.)*
 4. **Upload the sketch:** Open [`esp32_pwm_controller.ino`](firmware/esp32_pwm_controller/esp32_pwm_controller.ino), select **`ESP32 Dev Module`** and your COM port, then click **Upload**.
 5. **Verify connection:** Open the **Serial Monitor** at `115200` baud and confirm both `[WiFi] Connected` and `[TB] Connecting...Connected!` appear.
 
 ### Step 3 — Set Up ThingsBoard Cloud & Dashboard
-1. **Create a device:** Sign in to [ThingsBoard Cloud](https://thingsboard.cloud/) (Europe region if using `mqtt.eu.thingsboard.cloud`), create a new Device, and copy its **Access Token** into `TB_TOKEN` in `config.h`.
+1. **Create a device:** Sign in to [ThingsBoard Cloud](https://thingsboard.cloud/) (Europe region if using `mqtt.eu.thingsboard.cloud`), create a new Device, and copy its **Access Token** into `TB_TOKEN`.
 2. **Build or open the dashboard** (web or ThingsBoard Cloud mobile app) with widgets mapped to these RPC methods & telemetry keys:
    - **Power Switch (`System Activation`):** RPC `setValue` (`true` / `false`)
    - **Duty-Cycle Slider / Stepper (`0–100%`):** RPC `setPending` (`int`)
@@ -107,7 +118,7 @@ flowchart LR
 > See [ThingsBoard Cloud & Firmware Setup](docs/THINGSBOARD_SETUP.md) for the full MQTT/RPC protocol table and dashboard widget screenshots.
 
 ### Step 4 — Operate the Controller
-- **In Manual Mode (`JP1` = Manual):** Power on the `9–12 V` supply and turn potentiometer `RV2` to vary load speed/brightness smoothly from `0%` to `100%`. Return `RV2` to zero or cut power to stop.
+- **In Manual Mode (`JP1` = Manual):** Power on the `9–12 V` supply and turn potentiometer `RV2` to vary load speed/brightness smoothly from `0%` to `100%`. Return `RV2` to zero or cut power before maintenance.
 - **In Remote Mode (`JP1` = ESP32):**
   1. Power the `9–12 V` board and plug the ESP32 into USB power.
   2. Open **ESP32 Dashboard** in ThingsBoard and toggle **System Activation** to **ON**.
