@@ -1,0 +1,22 @@
+# Local firmware secrets
+firmware/**/config.h
+
+# Proteus user/machine-specific & backup files
+*.workspace
+*.pdsbak
+Project Backups/
+Last Loaded *.DBK
+
+# Arduino / PlatformIO build artifacts
+build/
+.pio/
+*.bin
+*.elf
+
+# Local media / large binaries (upload to GitHub Releases or external hosting)
+*.mp4
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
