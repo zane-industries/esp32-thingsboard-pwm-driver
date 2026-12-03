@@ -129,10 +129,6 @@ flowchart LR
 
 ---
 
-## Academic Context
-
-Developed as an Embedded Systems & Electrical Engineering project (2025–2026) at **Université Sidi Mohamed Ben Abdellah de Fès — École Supérieure de Technologie (EST Fès)**, Department of Electrical Engineering & Intelligent Systems (GESE).
-
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
