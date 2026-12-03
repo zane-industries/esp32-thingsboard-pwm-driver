@@ -45,13 +45,12 @@ flowchart LR
 | :---: | :---: | :---: |
 | <img src="docs/images/proteus_schematic.png" width="300" alt="Proteus Schematic"> | <img src="docs/images/pcb_layout.png" width="300" alt="PCB Layout"> | <img src="docs/pcb_result.jpg" width="300" alt="Assembled PCB Result"> |
 
-*The final assembled custom PCB with the ESP32 and connected hardware.*
 
-### Earlier Hardware Prototype
+### Final Hardware Prototype result
 
 <img src="docs/images/hardware_prototype.png" width="400" alt="Earlier Hardware Prototype">
 
-*Earlier hardware prototype, shown separately from the final assembled PCB.*
+*The final assembled custom PCB with the ESP32 and connected hardware.*
 
 ---
 
